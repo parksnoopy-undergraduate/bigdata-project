@@ -1,0 +1,36 @@
+{
+  "name": "bigdata-project",
+  "private": true,
+  "packageManager": "bun@1.4.2",
+  "type": "module",
+  "workspaces": ["plugins/*", "dsh/profiles/research"],
+  "scripts": {
+    "setup": "bun run build",
+    "predev": "bun run setup",
+    "dev": "DSH_HOME=./dsh DSH_TELEMETRY_DISABLED=1 ARCHIFY_UPDATE_CHECK_DISABLED=1 dsh --profile research --no-open --port 9000",
+    "build": "tsc -p plugins/research/tsconfig.json && cargo build -p adapter-training --locked --jobs 4 && CARGO_TARGET_DIR=\"$PWD/target/ui\" trunk build --config ui/Trunk.toml --locked",
+    "predesktop": "bun run setup",
+    "desktop": "cargo run -p bigdata-project",
+    "typecheck": "tsc -p plugins/research/tsconfig.json --noEmit && cargo check -p research-ui --target wasm32-unknown-unknown",
+    "lint": "oxlint --config oxlint.config.ts plugins/research/src plugins/research/tests plugins/conversation && cargo fmt --all --check && cargo clippy -p research-ui --target wasm32-unknown-unknown && cargo clippy -p adapter-training --all-targets --locked --jobs 4",
+    "test": "tsc -p plugins/research/tsconfig.json && bun test plugins/research/tests && node --test plugins/research/tests/*.mjs",
+    "test:web": "bun run setup && DSH_VERIFY_WEB=1 bun test plugins/research/tests/startup.test.js",
+
+    "config": "DSH_HOME=./dsh DSH_TELEMETRY_DISABLED=1 dsh --profile research --dump-config"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.3.0-rc.1",
+    "katex": "0.19.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/bun": "1.3.12",
+    "@types/node": "24.19.2",
+    "@oxlint/plugins": "1.88.0",
+    "oxlint": "1.88.0",
+    "typescript": "6.0.3"
+  },
+  "patchedDependencies": {
+    "@deepseek-ai/dsh-host-webserver@0.3.0-rc.1": "patches/@deepseek-ai%2Fdsh-host-webserver@0.3.0-rc.1.patch"
+  }
+}

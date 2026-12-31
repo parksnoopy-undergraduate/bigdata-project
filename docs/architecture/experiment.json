@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Research experiment integration",
+    "locale": "en",
+    "output": "docs/architecture/experiment.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "researcher", "type": "external", "label": "Researcher", "sublabel": "Desktop or browser", "pos": [40, 40], "size": [155, 64] },
+    { "id": "workspace", "type": "frontend", "label": "Research workspace", "sublabel": "Leptos CSR / Wry + Tao", "pos": [320, 40], "size": [185, 64] },
+    { "id": "dsh", "type": "backend", "label": "DSH agent services", "sublabel": "Sessions / scoped dispatch", "pos": [320, 250], "size": [185, 64] },
+    { "id": "provider", "type": "cloud", "label": "100milionseek", "sublabel": "DSH native adapter", "tag": "Explicit extraction only", "pos": [650, 250], "size": [190, 80] },
+    { "id": "tools", "type": "backend", "label": "Research tools", "sublabel": "Workflows / scoped tools", "pos": [320, 455], "size": [185, 64] },
+    { "id": "archify", "type": "backend", "label": "Archify CLI", "sublabel": "Typed spec to HTML", "pos": [40, 455], "size": [155, 64] },
+    { "id": "diagram", "type": "database", "label": "Architecture HTML", "sublabel": "Validation receipts", "pos": [40, 660], "size": [155, 64] },
+    { "id": "core", "type": "backend", "label": "Python research core", "sublabel": "Profiles / isolated code", "pos": [650, 455], "size": [190, 64] },
+    { "id": "evaluator", "type": "backend", "label": "Independent evaluator", "sublabel": "Raw outputs, not claims", "pos": [650, 660], "size": [190, 64] },
+    { "id": "artifacts", "type": "database", "label": "Observed run artifacts", "sublabel": "JSON / Notebook / runtime", "pos": [320, 660], "size": [220, 64] }
+  ],
+  "connections": [
+    { "from": "researcher", "to": "workspace", "label": "Select task / run" },
+    { "from": "workspace", "to": "dsh", "label": "Authenticated task API" },
+    { "from": "dsh", "to": "provider", "label": "Explicit agent run" },
+    { "from": "dsh", "to": "tools", "label": "Tool calls" },
+    { "from": "tools", "to": "archify", "label": "Render" },
+    { "from": "archify", "to": "diagram", "label": "Validate / write" },
+    { "from": "tools", "to": "core", "label": "Fixed argv" },
+    { "from": "core", "to": "evaluator", "label": "Case outputs" },
+    { "from": "evaluator", "to": "artifacts", "label": "Save evidence" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Working-tree integration", "items": ["Project frontend keeps the task-specific comparison design", "DSH owns sessions, model calls, dispatch and cancellation", "Direct mode uses the registry without model inference", "This diagram is not a commit-attested source snapshot"] },
+    { "dot": "emerald", "title": "Execution boundaries", "items": ["core/comparison.py runs bundled comparisons", "Human approval gates isolated Python execution", "Independent scoring and saved-output replay", "Native WGPU inspection is not GPU training", "Scientific validation requires protocol evidence"] },
+    { "dot": "cyan", "title": "Provider budget", "items": ["DSH native OpenAI-compatible route; API_KEY reference", "No automatic retries or title-generation calls", "An explicit model check is not a research evaluation"] }
+  ]
+}

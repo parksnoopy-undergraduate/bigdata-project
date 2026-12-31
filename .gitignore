@@ -1,0 +1,42 @@
+# Secret
+.env
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Local reference only
+_tmp/
+
+# Coursework and historical research (not application inputs)
+/criteria/
+/report/
+/docs/runs/
+/training/dora_paper_probe.py
+/training/smol_accuracy.py
+# Local checkout metadata for the report template
+/.gitmodules
+
+# Development and generated artifacts
+/config.toml
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+/runtime/
+/target/
+/ui/target/
+node_modules/
+.migration/
+.research/
+.archify/
+dsh/*
+!dsh/profiles/
+
+dsh/profiles/*
+!dsh/profiles/research/
+dsh/profiles/research/*
+!dsh/profiles/research/package.json
+!dsh/profiles/research/cordis.patch.yml

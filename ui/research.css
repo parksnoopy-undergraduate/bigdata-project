@@ -1,0 +1,17 @@
+.research-page { min-width: 0; }
+.research-page .research-message { margin: 24px var(--inset); }
+.research-page form { display: grid; gap: 16px; margin-top: 24px; }
+.research-page label { min-width: 0; }
+.research-page input:not([type=checkbox]):not([type=file]), .research-page textarea, .research-page select { display: block; width: 100%; min-width: 0; margin-top: 8px; border: 1px solid var(--body); border-radius: 4px; padding: 10px 12px; background: var(--surface); color: var(--ink); font: inherit; }
+.research-page textarea { resize: vertical; line-height: 1.5; }
+.research-page input:focus-visible, .research-page textarea:focus-visible { background: var(--focus-surface); outline-color: var(--focus-border); }
+.research-page .research-check { display: flex; align-items: baseline; gap: 8px; }
+.research-page .research-check input { flex: none; }
+.research-page .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 16px; margin-top: 16px; }
+.research-page .research-record { border-top: 1px solid var(--rule); margin-top: 24px; padding-top: 24px; min-width: 0; }
+.research-page h3, .research-page h4 { color: var(--ink); font-size: 1rem; overflow-wrap: anywhere; }
+.research-page blockquote { margin: 16px 0; padding-left: 16px; border-left: 2px solid var(--border); white-space: pre-wrap; }
+.research-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.research-page .research-text { max-height: 24rem; }
+.research-page fieldset { min-width: 0; border: 1px solid var(--rule); }
+.research-page button { justify-self: start; }

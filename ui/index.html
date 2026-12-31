@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Research Method Comparison</title>
+  <link data-trunk rel="rust" data-wasm-opt="z" />
+  <link data-trunk rel="css" href="experiment.css" />
+  <link data-trunk rel="copy-dir" href="fonts" />
+  <link data-trunk rel="copy-file" href="../node_modules/katex/dist/katex.min.js" />
+  <link data-trunk rel="copy-file" href="reading.js" />
+  <script defer src="./katex.min.js"></script>
+  <script defer src="./reading.js"></script>
+</head>
+<body>
+  <dialog id="research-chat" aria-labelledby="chat-title">
+    <div class="help-head"><strong id="chat-title">DSH research chat</strong><button type="button" aria-label="Close DSH chat" autofocus>×</button></div>
+    <div id="chat-workflow"></div>
+    <iframe title="DSH research chat"></iframe>
+  </dialog>
+  <aside id="help" aria-label="DSH help" hidden>
+    <div class="help-head"><strong>Ask DSH</strong><button type="button" aria-label="Close help">×</button></div>
+    <div id="help-topic"></div>
+    <div id="help-log" role="log" aria-live="polite"></div>
+    <div id="help-pages" hidden><button aria-label="Previous answer page">←</button><output></output><button aria-label="Next answer page">→</button></div>
+    <form id="help-form">
+      <textarea aria-label="Your question" placeholder="Ask about this item…" maxlength="1500" required rows="2"></textarea>
+      <button class="primary">Send</button>
+    </form>
+  </aside>
+  <button id="ask" class="primary" aria-controls="help" aria-expanded="false">Ask DSH</button>
+</body>
+</html>

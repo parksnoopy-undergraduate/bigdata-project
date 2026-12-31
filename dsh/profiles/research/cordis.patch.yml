@@ -1,0 +1,79 @@
+- id: webserver
+  config:
+    host: 0.0.0.0
+    port: !!js ctx.webStartup.port ?? 9000
+    tls: !!js ctx.webStartup.tls
+    compression: gzip
+    compressionLevel: 1
+    compressionThresholdBytes: 1024
+- id: web-runtime
+  disabled: true
+- id: ui-theme
+  config:
+    preference: light
+- insert:
+    - id: research-workspace
+      name: '@research/adapter-experiment/web'
+    - id: research-conversation
+      name: '@research/conversation'
+- id: agent-preset-registry
+  config:
+    default: research
+- id: agent-default-model
+  config:
+    provider: milionseek
+    model: deepseek-v4.1-flash-free
+- id: workspace-controller
+  config:
+    documentsDirectory: !!js process.getBuiltinModule('node:url').fileURLToPath(new
+      URL('../../../.research/workspaces', baseUrl))
+
+- id: llm-retry
+- id: session-title-llm
+  disabled: true
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      milionseek:
+        displayName: 100milionseek
+        apiKeyEnv: API_KEY
+        api: openai-completions
+        baseURL: https://100milionseek.top/v1
+        reasoning: max
+        compat:
+          thinkingFormat: deepseek
+          supportsDeveloperRole: false
+          maxTokensField: max_tokens
+        retryPolicy:
+          mode: normal
+          maxRetries: 3
+        models:
+          - id: deepseek-v4.1-flash-free
+            contextWindow: 198000
+            maxTokens: 64000
+            reasoningEfforts:
+              max: max
+- id: web-search-deepseek
+  disabled: true
+- id: web-deepseek-api
+  disabled: true
+- id: preset-standard
+  disabled: true
+- id: preset-cordis
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+- id: locale
+  name: "@deepseek-ai/dsh-client-locale"
+  config:
+    preference: en

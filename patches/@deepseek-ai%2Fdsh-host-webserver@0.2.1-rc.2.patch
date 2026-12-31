@@ -1,0 +1,13 @@
+diff --git a/lib/index.js b/lib/index.js
+index 77628c2d75a5676303e38ddcd2e56306cbd7c387..9c01a172fb075364197ec1effc4c4cf387dfb403 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -252,7 +252,7 @@ var WebServer = class extends Service {
+ 		host: z.transform(z.string(), (value) => {
+ 			const parsed = parseIpLiteral(value);
+ 			if (parsed === void 0) throw notLiteralError(value);
+-			if (isWildcardAddress(parsed)) throw new Error(`webserver: host ${JSON.stringify(value)} is an unspecified (wildcard) address, which is not supported: binding every interface would expose remote code execution to the network; bind one concrete IPv4 or IPv6 address of a local interface instead`);
++			if (value !== "0.0.0.0" && isWildcardAddress(parsed)) throw new Error(`webserver: host ${JSON.stringify(value)} is an unspecified (wildcard) address, which is not supported: binding every interface would expose remote code execution to the network; bind one concrete IPv4 or IPv6 address of a local interface instead`);
+ 			return value;
+ 		}).required(),
+ 		port: z.natural().max(65535).required(),

@@ -1,0 +1,19 @@
+{
+  "name": "paper-adapter-experiment-profile",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@research/adapter-experiment": "workspace:*",
+    "@research/conversation": "workspace:*"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+
+        "@research/adapter-experiment"
+      ]
+    }
+  }
+}

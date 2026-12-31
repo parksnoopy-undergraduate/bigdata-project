@@ -1,0 +1,41 @@
+[project]
+name = "bigdata-project"
+version = "0.1.0"
+description = "Research comparison core for the DeepSeek Harness research plugin"
+readme = "README.md"
+authors = [
+    { name = "ParkSnoopy", email = "117149837+ParkSnoopy@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pypdf>=6,<7",
+]
+
+[project.optional-dependencies]
+xpu = ["torch==2.10.0", "torchvision==0.25.0", "triton-xpu==3.6.0", "numpy>=2,<3", "safetensors>=0.6,<1"]
+cuda = ["torch==2.10.0", "torchvision==0.25.0", "numpy>=2,<3", "safetensors>=0.6,<1"]
+
+[tool.uv]
+conflicts = [[{ extra = "xpu" }, { extra = "cuda" }]]
+
+[[tool.uv.index]]
+name = "pytorch-xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-xpu", extra = "xpu" }, { index = "pytorch-cuda", extra = "cuda" }]
+torchvision = [{ index = "pytorch-xpu", extra = "xpu" }, { index = "pytorch-cuda", extra = "cuda" }]
+triton-xpu = { index = "pytorch-xpu" }
+
+[project.scripts]
+bigdata-project = "bigdata_project.core.comparison:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
